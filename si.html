@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Risorse per Studenti - Liceo Classico</title>
+
+<!-- Favicon Teseo -->
+<link rel="icon" href="https://teseo.app/favicon.ico" />
+<link rel="shortcut icon" href="https://teseo.app/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://teseo.app/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="https://teseo.app/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="https://teseo.app/favicon-16x16.png" />
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Gloock&family=Garamond&display=swap');
+
+  :root {
+    --bg-color: #fdf6e3;
+    --text-color: #4b3b2b;
+    --primary-color: #d9c9a3;
+    --accent-color: #a58c5a;
+    --link-color: #5b4a21;
+    --header-font: "Gloock", "Garamond", serif;
+    --body-font: "Garamond", serif;
+    --transition-speed: 0.3s;
+    --shadow-color: rgba(165, 140, 90, 0.3);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: var(--body-font);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-image:
+      url('https://upload.wikimedia.org/wikipedia/commons/1/1b/Ancient_Greek_meander_pattern.png');
+    background-repeat: repeat;
+    background-size: 80px 80px;
+    background-position: center top;
+  }
+
+  header {
+    background-color: var(--primary-color);
+    text-align: center;
+    padding: 3rem 1rem 3.5rem;
+    border-bottom: 4px solid var(--accent-color);
+    box-shadow: 0 6px 10px var(--shadow-color);
+    position: relative;
+  }
+
+  header h1 {
+    font-family: var(--header-font);
+    font-size: clamp(2.4rem, 6vw, 3.5rem);
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-shadow: 2px 2px 4px rgba(255 255 255 / 0.85);
+    color: #3b2f1b;
+  }
+
+  main {
+    max-width: 960px;
+    margin: 2.5rem auto 5rem;
+    padding: 2rem 3rem 3rem;
+    flex-grow: 1;
+    background: #fef8e7;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px var(--shadow-color);
+    border: 1px solid #c3b18a;
+    position: relative;
+  }
+
+  h2 {
+    font-family: var(--header-font);
+    font-weight: 400;
+    border-bottom: 3px double var(--accent-color);
+    padding-bottom: 0.5rem;
+    margin-top: 3rem;
+    color: #5b4a21;
+    text-transform: uppercase;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    letter-spacing: 0.1em;
+    text-shadow: 1px 1px 0 #fff8d1;
+  }
+
+  details {
+    margin: 1.25rem 0;
+    padding-left: 1rem;
+    background: #f9f2d9;
+    border-left: 5px solid var(--accent-color);
+    border-radius: 6px;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+    transition: background-color var(--transition-speed);
+    box-shadow: inset 0 0 6px #f3e6b0;
+  }
+  details[open] {
+    background-color: #fff3c4;
+    box-shadow: 0 0 15px var(--shadow-color);
+  }
+
+  summary {
+    cursor: pointer;
+    font-size: 1.3rem;
+    color: #563f20;
+    font-weight: 600;
+    outline-offset: 5px;
+    user-select: none;
+    transition: color var(--transition-speed);
+    padding-left: 0.2rem;
+    font-family: var(--header-font);
+  }
+  details[open] > summary {
+    color: var(--accent-color);
+  }
+  summary:hover, summary:focus {
+    color: var(--accent-color);
+    outline: none;
+    text-shadow: 0 0 5px var(--accent-color);
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 1.75rem;
+    margin: 0.6rem 0 1.2rem 0;
+  }
+
+  ul li {
+    margin: 0.5rem 0;
+    position: relative;
+    padding-left: 1.3rem;
+    font-size: 1.1rem;
+  }
+  ul li::before {
+    content: "❖";
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 1.3rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 1px #b3942a);
+  }
+
+  a {
+    color: var(--link-color);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--link-color);
+    transition: color var(--transition-speed), border-bottom-color var(--transition-speed);
+    font-weight: 500;
+  }
+  a:hover, a:focus {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+    outline: none;
+    text-shadow: 0 0 6px var(--accent-color);
+  }
+
+  footer {
+    text-align: center;
+    color: #8b7d3b;
+    font-size: 1rem;
+    padding: 2rem 1rem;
+    border-top: 2px solid var(--accent-color);
+    background-color: var(--primary-color);
+    box-shadow: inset 0 1px 4px rgba(255 255 255 / 0.6);
+    user-select: none;
+    font-family: var(--header-font);
+    letter-spacing: 0.05em;
+  }
+
+  /* Accessibility improvements */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:before {
+    content: "▶";
+    display: inline-block;
+    margin-right: 0.5em;
+    transition: transform var(--transition-speed);
+    font-weight: 800;
+    color: var(--accent-color);
+  }
+  details[open] > summary:before {
+    transform: rotate(90deg);
+  }
+
+  /* Smooth expand/collapse animations */
+  details > ul, details > details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  details[open] > ul,
+  details[open] > details {
+    max-height: 1500px;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 900px) {
+    main {
+      margin: 1rem 1.5rem 3rem;
+      padding: 1.5rem 2rem 2.5rem;
+    }
+    header h1 {
+      font-size: 2.6rem;
+    }
+    h2 {
+      font-size: 1.6rem;
+    }
+  }
+  @media (max-width: 600px) {
+    main {
+      margin: 1rem;
+      padding: 1rem 1rem 2rem;
+    }
+    header h1 {
+      font-size: 2rem;
+    }
+    h2 {
+      font-size: 1.3rem;
+    }
+    ul li {
+      font-size: 1rem;
+    }
+  }
+
+  /* Decorative classical frame around main content */
+  main::before, main::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 12px;
+    left: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--accent-color),
+      var(--accent-color) 4px,
+      #fff 4px,
+      #fff 8px
+    );
+    border-radius: 12px 12px 0 0;
+  }
+  main::after {
+    top: auto;
+    bottom: 0;
+    border-radius: 0 0 12px 12px;
+  }
+  main::before {
+    top: 0;
+  }
+
+  /* Subtle hover effect on details */
+  details:hover {
+    background-color: #fff0a3;
+    box-shadow: 0 0 25px 5px rgba(165, 140, 90, 0.25);
+  }
+
+  /* Image styling */
+  .header-image {
+    width: 100px;
+    height: auto;
+    position: absolute;
+    top: 15px;
+    left: 25px;
+    opacity: 0.85;
+    filter: drop-shadow(1px 1px 1px #a58c5a);
+  }
+</style>
+
+<script>
+  // Smooth scroll for anchor links
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  });
+</script>
+
+</head>
+<body>
+<header>
+  <img src="https://png.pngtree.com/png-vector/20240819/ourmid/pngtree-ancient-greek-helmet-with-red-plume-3d-model-png-image_13545259.png" alt="Elmo greco antico" class="header-image" />
+  <h1>Risorse per Studenti - Liceo Classico</h1>
+</header>
+<main>
+  <section>
+    <h2>Link Utili</h2>
+    <ul class="links-list">
+      <li>
+        <a href="https://teseo.app" target="_blank" rel="noopener noreferrer" title="L'intelligenza artificiale che traduce e analizza le tue versioni">
+          Teseo.app - Organizzazione e studio
+        </a>
+      </li>
+    </ul>
+
+    <h2>Materiale Docenti</h2>
+
+    <details>
+      <summary>Materiale Piovani</summary>
+      <details>
+        <summary>Italiano / Epica</summary>
+
+        <details>
+          <summary>La cassetta degli attrezzi</summary>
+          <ul>
+            <li><a href="https://docs.google.com/document/d/14SrXt15ESZxZPY6S-nlHJNBhwNmpfdsC/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Documento 1</a></li>
+            <li><a href="https://drive.google.com/file/d/1FhsU0ko19SeYAlF3lcB9pVNe58vZPItq/view?usp=sharing" target="_blank" rel="noopener noreferrer">Documento 2</a></li>
+            <li><a href="https://docs.google.com/document/d/1nU76NTap3VpQ6Eyclr6yHIe6U3fKro4j/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Documento 3</a></li>
+            <li><a href="https://docs.google.com/document/d/19v1EgFc-bVbKI8g1Ffkkyqo9_YsAUl1V/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Documento 4</a></li>
+            <li><a href="https://docs.google.com/document/d/1v7JZvcPXTtMztabLGM4NyeOzd27MiGFC/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Documento 5</a></li>
+            <li><a href="https://docs.google.com/document/d/19H_GnhzPZe53O6IudHOIu6bN7aOrrZRf/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Documento 6</a></li>
+            <li><a href="https://docs.google.com/document/d/1zHhHoHBmEF9SvwsXaFc-Mu2YXlHERqAo/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Documento 7</a></li>
+          </ul>
+          <details>
+            <summary>Materiale</summary>
+            <ul>
+              <li><a href="https://docs.google.com/document/d/1_1KQU-puXWTDzf0KZMBUCKiWTVu41LbX/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Materiale 1</a></li>
+              <li><a href="https://docs.google.com/document/d/11E5fRtne7f9PdYtPAdhFcSsAtIp56cIW/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Materiale 2</a></li>
+            </ul>
+          </details>
+        </details>
+
+        <details>
+          <summary>Raymond Queneau</summary>
+          <ul>
+            <li><a href="https://monoskop.org/images/6/69/Queneau_Raymond_Esercizi_di_stile.pdf" target="_blank" rel="noopener noreferrer">Esercizi di stile — PDF completo</a></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Saper riassumere</summary>
+          <ul>
+            <li><a href="https://drive.google.com/file/d/1gjgZjQctWvtjDMVp8oHV-s9fvOEVGk8x/view?usp=sharing" target="_blank" rel="noopener noreferrer">Guida al riassunto</a></li>
+            <li><a href="https://drive.google.com/file/d/1yCQIHXEUbfoVX3tCvqoDQXQiGWT5i6u_/view?usp=sharing" target="_blank" rel="noopener noreferrer">Esempi di riassunti</a></li>
+          </ul>
+        </details>
+
+      </details>
+
+      <details>
+        <summary>Geostoria</summary>
+        <details>
+          <summary>Fenici</summary>
+          <ul>
+            <li><a href="https://docs.google.com/document/d/1eHP4AW01484jJykVZ1YzOVOq9a551IeT/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Falsità sui Fenici</a></li>
+            <li><a href="https://docs.google.com/document/d/18w6QVqwtUWw-FUEgm9LqvDpUuiu7eUyE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Colonizzazione fenicia</a></li>
+            <li><a href="https://drive.google.com/file/d/1gokceKLqqAKweRBhCj7hxyhgiUek9G2f/view?usp=sharing" target="_blank" rel="noopener noreferrer">Alfabeto fenicio</a></li>
+            <li><a href="https://docs.google.com/document/d/1vHRrsLYWjuSxV9G8MjHb4cOV3N7ZSqk_/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Civiltà fenicia</a></li>
+            <li><a href="https://docs.google.com/document/d/1IMiC7ucCQU_jEZ__gONI8OX0JZ22RAE_/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Invenzione dell’alfabeto</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>E l’umanità imparò a scrivere</summary>
+          <ul>
+            <li><a href="https://docs.google.com/document/d/1UNz1qffU-EDR7i68GyPlIjugAeF4c8rk/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Documento</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Codice di Hammurabi</summary>
+          <ul>
+            <li><a href="https://docs.google.com/document/d/1y8O_b_mvVlKwMLUxXfdQacgm-1NBJR6O/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Documento</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Sumeri</summary>
+          <ul>
+            <li><a href="https://docs.google.com/document/d/1Sgnl4lqTxRlIWLIVplUvhNNEaf9FvH5t/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Documento</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Cosa significa essere un classico</summary>
+          <ul>
+            <li><a href="https://docs.google.com/document/d/1yzeSarf7SP4CzpdUOaSmyQ8ccpc2tQa9/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Documento</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Antropocene</summary>
+          <ul>
+            <li><a href="https://drive.google.com/file/d/1wFCHoPNdjgEELWHt2mU30jm4P1mUfoR4/view?usp=sharing" target="_blank" rel="noopener noreferrer">Documento</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Video</summary>
+          <ul>
+            <li><a href="https://youtube.com/shorts/Id1kuDy4ySQ?si=_no0mIXfUbu0b9FU" target="_blank" rel="noopener noreferrer">A Cosa Serve la Storia — A. Barbero</a></li>
+            <li><a href="https://www.youtube.com/watch?v=a-MLPgqVCY0" target="_blank" rel="noopener noreferrer">Evoluzione — T. Pievani</a></li>
+          </ul>
+        </details>
+      </details>
+    </details>
+
+    <details>
+      <summary>Materiale Casoli</summary>
+      <details>
+        <summary>PPT Materiali di supporto alle lezioni di Storia dell'Arte</summary>
+        <ul>
+          <li><a href="https://drive.google.com/file/d/1y6DTFoEwKQ6uQHJxgmNHLgA_VGJa8Rrr/view?usp=sharing" target="_blank" rel="noopener noreferrer">La Preistoria — PPT</a></li>
+          <li><a href="https://drive.google.com/file/d/19o3ypTX4LjutvQvMoIwqx78zuX27w534/view?usp=sharing" target="_blank" rel="noopener noreferrer">Arte Egea — PPT</a></li>
+          <li><a href="https://drive.google.com/file/d/1MHrw7MKdNaDoxSrjXtjXLWBRcIfeyAmZ/view?usp=sharing" target="_blank" rel="noopener noreferrer">Mesopotamia — PPT</a></li>
+        </ul>
+      </details>
+    </details>
+
+    <details>
+      <summary>Materiale Franceschetti</summary>
+      <ul>
+        <li><a href="https://drive.google.com/file/d/16B4CQejVZ3jPgsljhaNe5oooe1-I-25k/view?usp=sharing" target="_blank" rel="noopener noreferrer">File 1</a></li>
+        <li><a href="https://drive.google.com/file/d/1Os0LP0RamSO3njvCJ6uHlqoLE5o5bsFg/view?usp=sharing" target="_blank" rel="noopener noreferrer">File 2</a></li>
+        <li><a href="https://drive.google.com/file/d/1OwMds9ibpAxaKiWJg6_M0CeEIw9PgLEi/view?usp=sharing" target="_blank" rel="noopener noreferrer">File 3</a></li>
+        <li><a href="https://drive.google.com/file/d/1UJdIg_zk7A0xYQqyvA1LxU66IzdPYdNd/view?usp=sharing" target="_blank" rel="noopener noreferrer">File 4</a></li>
+        <li><a href="https://drive.google.com/file/d/13Zov447QTHYh58FUdb5KQImxImCJfb8V/view?usp=sharing" target="_blank" rel="noopener noreferrer">File 5</a></li>
+        <li><a href="https://drive.google.com/file/d/1vz5Jm_xlkyrctRgXTZZqbVUae_YQ4g9u/view?usp=sharing" target="_blank" rel="noopener noreferrer">File 6</a></li>
+        <li><a href="https://docs.google.com/document/d/1gpafAksVEM5MOBS1RGDe1Ioky1dBZWp3/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Documento aggiuntivo</a></li>
+      </ul>
+    </details>
+
+  </section>
+</main>
+<footer>
+  &copy; 2025 Liceo Classico - Risorse Studenti
+</footer>
+
+</body>
+</html>
